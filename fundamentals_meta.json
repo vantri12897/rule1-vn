@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-22T06:24+07:00",
- "checked": "2026-11-22T06:24+07:00",
+ "updated": "2026-11-29T07:00+07:00",
+ "checked": "2026-11-29T07:00+07:00",
  "exchanges": {
   "HOSE": {
    "status": "updated",
    "tickers": 409,
-   "previous": 407
+   "previous": 409
   },
   "HNX": {
    "status": "updated",
@@ -14,8 +14,8 @@
   },
   "UPCoM": {
    "status": "updated",
-   "tickers": 793,
-   "previous": 794
+   "tickers": 792,
+   "previous": 793
   }
  }
 }
