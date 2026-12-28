@@ -17,7 +17,9 @@ Website tự đọc dữ liệu báo cáo tài chính và giá mới nhất mỗ
 
 ## Cập nhật giá ngay (không chờ lịch)
 
-Vào tab **Actions → Cập nhật giá hàng ngày → Run workflow**.
+Vào tab **Actions → Giá đóng cửa nhanh → Run workflow** (~1 phút), rồi **Cập nhật giá hàng ngày → Run workflow** (nến và chỉ báo, ~20–30 phút).
+
+Hoặc sửa nội dung file `.github/run-prices` (ví dụ ghi giờ hiện tại) và commit lên `main`: cả hai workflow chạy ngay. Lịch tự động của GitHub thường trễ 2–15 giờ, nên tác vụ hẹn giờ bên ngoài dùng cách này lúc 15:06 giờ VN các ngày giao dịch.
 
 ## Cập nhật báo cáo tài chính
 

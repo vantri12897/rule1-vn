@@ -7,6 +7,11 @@ on:
     - cron: "7 8 * * 1-5"
     - cron: "41 8 * * 1-5"
   workflow_dispatch:
+  # Lịch GitHub hay trễ nhiều giờ. Đẩy một commit sửa file .github/run-prices là chạy ngay
+  # (tác vụ hẹn giờ bên ngoài dùng cách này lúc 15:06 giờ VN; cũng dùng được để chạy tay).
+  push:
+    branches: [main]
+    paths: [".github/run-prices"]
 
 permissions:
   contents: write

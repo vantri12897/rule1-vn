@@ -13,6 +13,10 @@ on:
         description: "Chỉ cập nhật vài mã, cách nhau bằng dấu cách (để trống = toàn bộ)"
         required: false
         default: ""
+  # Đẩy commit sửa file .github/run-prices là chạy ngay, không chờ lịch GitHub (xem quick-prices.yml)
+  push:
+    branches: [main]
+    paths: [".github/run-prices"]
 
 permissions:
   contents: write
@@ -27,6 +31,11 @@ jobs:
     timeout-minutes: 330
     steps:
       - uses: actions/checkout@v6
+
+      # Khi chạy bằng commit, hai workflow khởi động cùng lúc: chờ lượt giá nhanh xong rồi lấy bản prices.json mới nhất
+      - name: Chờ lượt giá đóng cửa nhanh
+        if: github.event_name == 'push'
+        run: sleep 150 && git pull -q --rebase
 
       - name: Kiểm tra cần chạy (lịch tự động bỏ qua nếu đã xong phiên hôm nay)
         id: chk
