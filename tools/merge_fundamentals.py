@@ -12,7 +12,7 @@ from pathlib import Path
 PART_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else "parts")
 OUT = Path("rule1_data.csv")
 META = Path("fundamentals_meta.json")
-EXCH = {"HOSE": "HOSE", "HNX": "HNX", "UPCOM": "UPCoM"}
+EXCH = {"HOSE": "HOSE", "UPCOM": "UPCoM"}  # HNX đã nhập vào HOSE từ 28/12/2026
 MIN_RATIO = 0.90
 
 
@@ -23,6 +23,9 @@ def read(path):
 
 
 old_cols, old_rows = read(OUT) if OUT.exists() else (None, [])
+for r in old_rows:
+    if r.get("exchange") == "HNX":
+        r["exchange"] = "HOSE"
 new_cols, out_rows, report, failed = None, [], {}, []
 for key, ex in EXCH.items():
     old_ex = [r for r in old_rows if r.get("exchange") == ex]
@@ -66,7 +69,7 @@ print(f"insider.json: {sum(len(v) for v in ins.values())} sự kiện / {sum(1 f
 
 now = datetime.now(timezone(timedelta(hours=7))).isoformat(timespec="minutes")
 prev = json.loads(META.read_text(encoding="utf-8")) if META.exists() else {}
-meta = {"updated": now if len(failed) < 3 else prev.get("updated"), "checked": now, "exchanges": report}
+meta = {"updated": now if len(failed) < len(EXCH) else prev.get("updated"), "checked": now, "exchanges": report}
 META.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
 print(json.dumps(meta, ensure_ascii=False, indent=1))
 if failed:

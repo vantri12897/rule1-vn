@@ -254,7 +254,7 @@ body{margin:0}
   <div class="top">
     <div>
       <h1>Rule #1 Screener VN</h1>
-      <p>Lọc cổ phiếu HOSE, HNX, UPCoM theo phương pháp Phil Town: Big 5, Sticker Price, MOS Price, Payback Time và chấm điểm 3M.</p>
+      <p>Lọc cổ phiếu HOSE, UPCoM theo phương pháp Phil Town: Big 5, Sticker Price, MOS Price, Payback Time và chấm điểm 3M.</p>
     </div>
     <div class="btns">
       <button id="btnInstall" class="primary" hidden title="Cài website thành app trên màn hình chính">📲 Cài app</button>
@@ -290,7 +290,7 @@ body{margin:0}
       <label for="cvSym" class="muted">Mã</label>
       <input id="cvSym" list="cvList" placeholder="VD: FPT" autocomplete="off"><datalist id="cvList"></datalist>
       <button class="primary" id="cvGo">Xem</button>
-      <span class="rg" id="cvIdx" title="Xem nhanh chỉ số thị trường"><button data-ix="VNINDEX">VN-Index</button> <button data-ix="HNXINDEX">HNX</button> <button data-ix="UPCOMINDEX">UPCoM</button></span>
+      <span class="rg" id="cvIdx" title="Xem nhanh chỉ số thị trường"><button data-ix="VNINDEX">VN-Index</button> <button data-ix="HNXINDEX" title="HNX-Index ngừng tính từ 28/12/2026, khi 299 mã HNX chuyển sang HOSE; chỉ xem lịch sử">HNX (cũ)</button> <button data-ix="UPCOMINDEX">UPCoM</button></span>
       <button class="star" id="cvStar" title="Thêm / bỏ mã này khỏi danh mục theo dõi">☆ Theo dõi</button>
       <button class="meas" id="cvMeas" title="Thước đo: bấm điểm đầu rồi điểm cuối trên biểu đồ (hoặc giữ Shift + bấm). Esc để xóa.">📏 Đo %</button>
       <span class="rg" id="cvTf" title="Khung thời gian của nến"><button data-tf="D">Ngày</button> <button data-tf="W">Tuần</button></span>
@@ -653,8 +653,8 @@ const SAMPLE=[
  {t:'TD4',name:'Sữa Đồng Nai (mẫu)',ex:'HOSE',sec:'Hàng tiêu dùng',seed:44,rev0:9000,eq0:5000,g:.04,vol:.04,m:.17,mvol:.1,payout:.8,de:.1,cashr:.12,cfoq:1.1,cfovol:.15,capexr:.03,shares:2000,pe:15,avgPE:20,adv:60},
  {t:'TH5',name:'Thép Cửu Long (mẫu)',ex:'HOSE',sec:'Vật liệu',seed:55,rev0:12000,eq0:6000,g:.12,vol:.4,m:.07,mvol:.9,payout:.1,de:.8,cashr:.04,cfoq:.9,cfovol:1.2,capexr:.08,shares:1500,pe:8,avgPE:9,adv:120},
  {t:'NH6',name:'Ngân hàng Bến Thành (mẫu)',ex:'HOSE',sec:'Ngân hàng',fin:true,seed:66,rev0:5000,eq0:12000,g:.16,vol:.08,m:.35,mvol:.12,payout:.1,de:0,cashr:0,cfoq:1,cfovol:2,capexr:.02,shares:3500,pe:7,avgPE:9,adv:150},
- {t:'BD7',name:'Địa ốc Sông Hàn (mẫu)',ex:'HNX',sec:'Bất động sản',seed:77,rev0:2000,eq0:3000,g:.1,vol:.6,m:.2,mvol:.8,payout:.05,de:1.3,cashr:.1,cfoq:-.2,cfovol:1.5,capexr:.02,shares:600,pe:11,avgPE:13,adv:15},
- {t:'DP8',name:'Dược Tây Nguyên (mẫu)',ex:'HNX',sec:'Y tế',seed:88,rev0:800,eq0:500,g:.155,vol:.04,m:.12,mvol:.06,payout:.25,de:.2,cashr:.1,cfoq:1.05,cfovol:.15,capexr:.02,shares:90,pe:6.5,avgPE:14,adv:3},
+ {t:'BD7',name:'Địa ốc Sông Hàn (mẫu)',ex:'HOSE',sec:'Bất động sản',seed:77,rev0:2000,eq0:3000,g:.1,vol:.6,m:.2,mvol:.8,payout:.05,de:1.3,cashr:.1,cfoq:-.2,cfovol:1.5,capexr:.02,shares:600,pe:11,avgPE:13,adv:15},
+ {t:'DP8',name:'Dược Tây Nguyên (mẫu)',ex:'HOSE',sec:'Y tế',seed:88,rev0:800,eq0:500,g:.155,vol:.04,m:.12,mvol:.06,payout:.25,de:.2,cashr:.1,cfoq:1.05,cfovol:.15,capexr:.02,shares:90,pe:6.5,avgPE:14,adv:3},
  {t:'VT9',name:'Cảng Hải Vân (mẫu)',ex:'UPCoM',sec:'Logistics',seed:99,rev0:1200,eq0:1800,g:.1,vol:.05,m:.24,mvol:.1,payout:.5,de:.3,cashr:.15,cfoq:1.25,cfovol:.2,capexr:.1,shares:250,pe:8,avgPE:10,adv:2},
  {t:'TS10',name:'Thủy sản Cà Mau (mẫu)',ex:'UPCoM',sec:'Thủy sản',seed:101,rev0:3000,eq0:1200,g:.07,vol:.2,m:.06,mvol:.6,payout:.3,de:.7,cashr:.05,cfoq:1,cfovol:.8,capexr:.03,shares:120,pe:7,avgPE:8,adv:.6}
 ].map(gen);
@@ -1218,7 +1218,7 @@ function parseCSV(text){
   const need=['ticker','price','shares_mil','year','revenue','net_income','equity'];const miss=need.filter(n=>!h.includes(n));if(miss.length)throw new Error('Thiếu cột: '+miss.join(', '));
   const num=v=>v===''||v==null?null:+String(v).replace(/\s/g,'');const map={};
   lines.slice(1).forEach(l=>{const c=splitCSV(l),o={};h.forEach((k,i)=>o[k]=c[i]);if(!o.ticker)return;const t=o.ticker.toUpperCase();
-    const s=map[t]||(map[t]={ticker:t,name:o.name||t,exchange:o.exchange||'HOSE',sector:o.sector||'Khác',financial:o.is_financial==='1'||/true/i.test(o.is_financial||''),price:num(o.price),shares:num(o.shares_mil),avgPE:num(o.avg_pe),adv:num(o.adv_bn),analystG:num(o.analyst_g)!=null?num(o.analyst_g)/100:null,ttmNI:num(o.ttm_ni),ttmPeriod:o.ttm_period||null,peTown:num(o.pe_town),pbMed:num(o.pb_med),pbAvg:num(o.pb_avg),npl:num(o.npl),nplCov:num(o.npl_cov),nplPeriod:o.npl_period||null,qSeries:parseQ(o.q_series),years:[]});
+    const s=map[t]||(map[t]={ticker:t,name:o.name||t,exchange:!o.exchange||o.exchange==='HNX'?'HOSE':o.exchange,sector:o.sector||'Khác',financial:o.is_financial==='1'||/true/i.test(o.is_financial||''),price:num(o.price),shares:num(o.shares_mil),avgPE:num(o.avg_pe),adv:num(o.adv_bn),analystG:num(o.analyst_g)!=null?num(o.analyst_g)/100:null,ttmNI:num(o.ttm_ni),ttmPeriod:o.ttm_period||null,peTown:num(o.pe_town),pbMed:num(o.pb_med),pbAvg:num(o.pb_avg),npl:num(o.npl),nplCov:num(o.npl_cov),nplPeriod:o.npl_period||null,qSeries:parseQ(o.q_series),years:[]});
     s.years.push({year:+o.year,rev:num(o.revenue),ni:num(o.net_income),equity:num(o.equity),debt:num(o.debt)||0,cash:num(o.cash)||0,ebit:num(o.ebit),cfo:num(o.cfo),capex:num(o.capex),div:num(o.dividends),sharesAdj:num(o.shares_adj),nci:num(o.nci),ta:num(o.total_assets),ca:num(o.cur_assets),cl:num(o.cur_liab),gp:num(o.gross_profit),sell:num(o.sell_exp),adm:num(o.admin_exp),pbt:num(o.pbt)})});
   return Object.values(map).filter(s=>s.price>0&&s.shares>0&&s.years.length>=2);
 }
@@ -1245,7 +1245,7 @@ $('btn3m').onclick=()=>{modal('Sao lưu 3M & danh mục','Sao chép để lưu t
 
 /* ===== Khởi tạo ===== */
 function fillFilters(){
-  const ex=[...new Set(DATA.map(s=>s.exchange))];const all=['HOSE','HNX','UPCoM',...ex.filter(e=>!['HOSE','HNX','UPCoM'].includes(e))];
+  const ex=[...new Set(DATA.map(s=>s.exchange))];const all=['HOSE','UPCoM',...ex.filter(e=>!['HOSE','UPCoM'].includes(e))];
   $('exch').innerHTML=all.map(e=>`<label for="ex_${e}"><input type="checkbox" id="ex_${e}" value="${e}" checked> ${e}</label>`).join('');
   const secs=[...new Set(DATA.map(s=>s.sector))].sort((a,b)=>a.localeCompare(b,'vi'));
   $('fSector').innerHTML='<option value="">Tất cả</option>'+secs.map(s=>`<option>${esc(s)}</option>`).join('');
@@ -1307,7 +1307,7 @@ function setTab(tab){
   if(tab==='screen'&&!wasScreen)restoreScreenPos();
   if(tab==='chart'){fillCvList();renderWL();if(!CV.sym&&WL.length){showChart(WL[0],false)}else if(!CV.sym){const first=(rows.filter(a=>a.eligible&&a.status==='below')[0]||rows[0]);if(first)showChart(first.ticker,false)}else if(CV.chart)CV.chart.applyOptions({})}
 }
-const INDEXES={VNINDEX:'Chỉ số VN-Index (HOSE)',HNXINDEX:'Chỉ số HNX-Index',UPCOMINDEX:'Chỉ số UPCoM-Index'};
+const INDEXES={VNINDEX:'Chỉ số VN-Index (HOSE)',HNXINDEX:'Chỉ số HNX-Index (ngừng tính từ 28/12/2026)',UPCOMINDEX:'Chỉ số UPCoM-Index'};
 const isIdx=t=>Object.prototype.hasOwnProperty.call(INDEXES,t);
 function fillCvList(){$('cvList').innerHTML=Object.entries(INDEXES).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')+DATA.map(s=>`<option value="${esc(s.ticker)}">${esc(s.name)}</option>`).join('')}
 function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}

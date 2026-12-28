@@ -1,6 +1,6 @@
 # Rule #1 Screener VN
 
-Lọc cổ phiếu HOSE, HNX, UPCoM theo phương pháp Phil Town (Big 5, Sticker Price, MOS Price, Payback Time, 3M).
+Lọc cổ phiếu HOSE, UPCoM (299 mã HNX đã sang HOSE từ 28/12/2026) theo phương pháp Phil Town (Big 5, Sticker Price, MOS Price, Payback Time, 3M).
 Website tự đọc dữ liệu báo cáo tài chính và giá mới nhất mỗi khi mở.
 
 ## Các file
@@ -23,7 +23,7 @@ Hoặc sửa nội dung file `.github/run-prices` (ví dụ ghi giờ hiện t�
 
 ## Cập nhật báo cáo tài chính
 
-Tự động theo lịch (workflow **Cập nhật BCTC**, 3 sàn chạy song song, ~4 giờ). Sàn nào lỗi hoặc thiếu dữ liệu (< 90% số mã) thì giữ dữ liệu cũ và GitHub gửi email báo.
+Tự động theo lịch (workflow **Cập nhật BCTC**, HOSE và UPCoM chạy song song, ~40 phút). Sàn nào lỗi hoặc thiếu dữ liệu (< 90% số mã) thì giữ dữ liệu cũ và GitHub gửi email báo.
 Chạy ngay: **Actions → Cập nhật BCTC → Run workflow** (để trống ô mã).
 
 Giá trong `rule1_data.csv` sẽ được thay bằng giá trong `prices.json` khi mở website.

@@ -13,7 +13,7 @@ Nguồn: vndata.py (gọi trực tiếp giao diện dữ liệu công khai của
 Cách dùng:
   python vn_rule1_export.py --inspect FPT          # kiểm tra ánh xạ dòng BCTC cho 1 mã
   python vn_rule1_export.py --symbols FPT VNM DGC  # chạy vài mã
-  python vn_rule1_export.py --exchanges HOSE HNX   # chạy toàn bộ sàn (lâu)
+  python vn_rule1_export.py --exchanges HOSE UPCOM   # chạy toàn bộ sàn (lâu)
   python vn_rule1_export.py --exchanges HOSE --limit 20   # chạy thử 20 mã đầu
 
 Chạy lại lệnh sẽ bỏ qua mã đã có trong thư mục cache (tiếp tục khi bị ngắt).
@@ -738,7 +738,8 @@ def r1(v):
 # --------------------------------------------------------------------------
 # 4. Danh sách mã
 # --------------------------------------------------------------------------
-EX_MAP = {"HSX": "HOSE", "HOSE": "HOSE", "HNX": "HNX", "UPCOM": "UPCoM", "UPCOM ": "UPCoM"}
+# Từ 28/12/2026 toàn bộ cổ phiếu niêm yết HNX chuyển sang HOSE: nguồn dữ liệu còn ghi HNX thì vẫn tính là HOSE
+EX_MAP = {"HSX": "HOSE", "HOSE": "HOSE", "HNX": "HOSE", "UPCOM": "UPCoM", "UPCOM ": "UPCoM"}
 
 
 def load_universe(Listing, exchanges):
@@ -839,7 +840,7 @@ def main():
     socket.setdefaulttimeout(60)  # không để một lần gọi mạng treo vô thời hạn
     ap = argparse.ArgumentParser(description="Xuất dữ liệu Rule #1 cho TTCK Việt Nam (vnstock)")
     ap.add_argument("--symbols", nargs="*", help="Danh sách mã, ví dụ FPT VNM DGC")
-    ap.add_argument("--exchanges", nargs="*", default=[], help="HOSE HNX UPCOM")
+    ap.add_argument("--exchanges", nargs="*", default=[], help="HOSE UPCOM")
     ap.add_argument("--years", type=int, default=10, help="Số năm BCTC (mặc định 10)")
     ap.add_argument("--limit", type=int, default=0, help="Chỉ chạy N mã đầu (để thử)")
     ap.add_argument("--out", default="rule1_data.csv")
@@ -858,7 +859,7 @@ def main():
     if a.symbols:
         syms = [s.upper() for s in a.symbols]
         try:
-            meta = load_universe(Listing, ["HOSE", "HNX", "UPCOM"])
+            meta = load_universe(Listing, ["HOSE", "UPCOM"])
         except Exception:  # noqa: BLE001
             meta = {}
     elif a.exchanges:
